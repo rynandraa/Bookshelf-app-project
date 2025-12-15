@@ -1,0 +1,520 @@
+/* ========================================
+   Bookshelf App CSS Stylesheet
+   Author: Ryan Andrayadi Kusyanto
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 10px;
+  color: #333;
+}
+
+header {
+  text-align: center;
+  padding: 8px 0;
+  margin-bottom: 10px;
+}
+
+header h1 {
+  color: white;
+  font-size: 1.6rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  animation: fadeInDown 0.6s ease;
+}
+
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Layout 2 kolom untuk desktop */
+main > section:nth-child(1) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+main > section:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+main > section:nth-child(3) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+main > section:nth-child(4) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+section {
+  background: white;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  animation: fadeInUp 0.6s ease;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(50vh - 40px);
+}
+
+section h2 {
+  color: #667eea;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 6px;
+  flex-shrink: 0;
+}
+
+/* Container untuk book list dengan scroll */
+#incompleteBookList,
+#completeBookList {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 5px;
+}
+
+/* Custom scrollbar */
+#incompleteBookList::-webkit-scrollbar,
+#completeBookList::-webkit-scrollbar {
+  width: 5px;
+}
+
+#incompleteBookList::-webkit-scrollbar-track,
+#completeBookList::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+#incompleteBookList::-webkit-scrollbar-thumb,
+#completeBookList::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 10px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+label {
+  font-weight: 600;
+  color: #555;
+  font-size: 0.8rem;
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 7px 10px;
+  border: 2px solid #e0e0e0;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: capitalize;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+#bookFormSubmit {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  margin-top: 5px;
+  font-size: 0.9rem;
+}
+
+#bookFormSubmit:hover {
+  background: linear-gradient(135deg, #5568d3 0%, #65408b 100%);
+}
+
+#searchSubmit {
+  background: #4caf50;
+  color: white;
+  padding: 8px 16px;
+}
+
+#searchSubmit:hover {
+  background: #45a049;
+}
+
+#searchBook {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+#searchBook > div {
+  flex: 1;
+}
+
+.book-item {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  animation: slideIn 0.4s ease;
+}
+
+.book-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.book-item h3 {
+  color: #333;
+  margin-bottom: 5px;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.book-item p {
+  color: #666;
+  margin: 3px 0;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.button-container {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  flex: 1;
+  min-width: 80px;
+}
+
+.btn-success {
+  background: #4caf50;
+  color: white;
+}
+
+.btn-success:hover {
+  background: #45a049;
+}
+
+.btn-warning {
+  background: #ff9800;
+  color: white;
+}
+
+.btn-warning:hover {
+  background: #e68900;
+}
+
+.btn-danger {
+  background: #f44336;
+  color: white;
+}
+
+.btn-danger:hover {
+  background: #da190b;
+}
+
+.btn-secondary {
+  background: #9e9e9e;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #858585;
+}
+
+.empty-message {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 15px;
+  font-size: 0.85rem;
+}
+
+/* Modal Styles */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modal.show {
+  opacity: 1;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+  animation: scaleIn 0.3s ease;
+}
+
+.modal-content h3 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+.modal-content p {
+  color: #666;
+  margin-bottom: 18px;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.modal-buttons button {
+  min-width: 80px;
+  padding: 8px 14px;
+}
+
+/* Notification Styles */
+.notification {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 2000;
+  transform: translateX(400px);
+  transition: transform 0.3s ease;
+  max-width: 300px;
+}
+
+.notification.show {
+  transform: translateX(0);
+}
+
+.notification-success {
+  background: #4caf50;
+}
+
+.notification-info {
+  background: #2196f3;
+}
+
+.notification-warning {
+  background: #ff9800;
+}
+
+.notification-danger {
+  background: #f44336;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  main {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  main > section:nth-child(1),
+  main > section:nth-child(2),
+  main > section:nth-child(3),
+  main > section:nth-child(4) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  section {
+    max-height: none;
+  }
+
+  #incompleteBookList,
+  #completeBookList {
+    max-height: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 8px;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  section {
+    padding: 10px;
+  }
+
+  section h2 {
+    font-size: 1rem;
+  }
+
+  #searchBook {
+    flex-direction: column;
+  }
+
+  .button-container {
+    flex-direction: column;
+  }
+
+  .btn {
+    min-width: auto;
+  }
+
+  .notification {
+    right: 8px;
+    left: 8px;
+    width: calc(100% - 16px);
+    max-width: none;
+    font-size: 0.8rem;
+  }
+
+  #incompleteBookList,
+  #completeBookList {
+    max-height: 200px;
+  }
+}
+
+@media (min-width: 1025px) and (max-height: 800px) {
+  /* Untuk layar lebar tapi pendek */
+  section {
+    max-height: calc(50vh - 35px);
+  }
+  
+  header {
+    padding: 6px 0;
+    margin-bottom: 8px;
+  }
+  
+  header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 1025px) and (min-height: 801px) {
+  /* Untuk layar besar */
+  section {
+    max-height: calc(50vh - 45px);
+  }
+  
+  header h1 {
+    font-size: 1.8rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  /* Untuk layar sangat besar */
+  main {
+    max-width: 1600px;
+  }
+}
